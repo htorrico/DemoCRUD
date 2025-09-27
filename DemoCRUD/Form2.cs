@@ -24,9 +24,9 @@ namespace DemoCRUD
 
         private void btnGet_Click(object sender, EventArgs e)
         {
-            DatosCategoria datos = new DatosCategoria();
+            //DatosCategoria datos = new DatosCategoria();
 
-            dataGridView1.DataSource = datos.Read();
+            //dataGridView1.DataSource = datos.Read();
         }
 
        

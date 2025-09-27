@@ -1,6 +1,7 @@
-using Microsoft.Data.SqlClient;
+
 using System.Data;
-using Data;
+using Business;
+using Entity;
 
 namespace DemoCRUD
 {
@@ -14,8 +15,11 @@ namespace DemoCRUD
    
         private void btnSave_Click(object sender, EventArgs e)
         {
-            DatosCategoria datos = new DatosCategoria();
-            datos.Create(txtCategoria.Text);
+            NegocioCategoria negocio = new NegocioCategoria();  
+            negocio.Create(txtCategoria.Text);
+
+            //DatosCategoria datos = new DatosCategoria();
+            //datos.Create(txtCategoria.Text);
 
         }
 
@@ -23,8 +27,10 @@ namespace DemoCRUD
         {
             //Listar
 
-            DatosCategoria datos = new DatosCategoria();
-            dataGridView1.DataSource = datos.Read();
+            NegocioCategoria negocio = new NegocioCategoria();
+            List<Categoria> categorias = negocio.Read();
+            //DatosCategoria datos = new DatosCategoria();
+            //dataGridView1.DataSource = datos.Read();
 
         }
 

@@ -1,4 +1,5 @@
-﻿using Microsoft.Data.SqlClient;
+﻿using Entity;
+using Microsoft.Data.SqlClient;
 using System;
 using System.Collections.Generic;
 using System.Data;
@@ -12,13 +13,13 @@ namespace Data
     {
         private const string _connectionString =
          @"Server=HUGO\SQLEXPRESS01;Database=Neptuno;Trusted_Connection=True;TrustServerCertificate=True;";
-        public void Create(string name)
+        public void Create(string name, int CalcularNuevoId )
         {
-            int cantidad = Read().Count;
+         
 
             Categoria categoria = new Categoria
             {
-                IdCategoria = cantidad + 1,
+                IdCategoria = CalcularNuevoId,
                 NombreCategoria = name,
                 Activo = true
             };
